@@ -117,7 +117,7 @@ describe Quarantine::Databases::DynamoDB do
   context '#create_table' do
     let(:database) { Quarantine::Databases::DynamoDB.new(region: 'us-west-1') }
 
-    it 'has arguments mapped and splatterd correctly' do
+    it 'passes the expected request hash' do
       attributes = [
         { attribute_name: 'a1', attribute_type: 'S', key_type: 'HASH' },
         { attribute_name: 'a2', attribute_type: 'S', key_type: 'RANGE' }
@@ -128,7 +128,7 @@ describe Quarantine::Databases::DynamoDB do
         a6: 'a6'
       }
 
-      expect(database.dynamodb).to receive(:create_table).with(
+      expected_request = {
         table_name: 'foo',
         attribute_definitions: [
           { attribute_name: 'a1', attribute_type: 'S' },
@@ -140,7 +140,9 @@ describe Quarantine::Databases::DynamoDB do
         ],
         a3: { a4: 'a4', a5: 'a5' },
         a6: 'a6'
-      )
+      }
+
+      expect(database.dynamodb).to receive(:create_table).with(expected_request)
 
       database.create_table('foo', attributes, additional_arguments)
     end

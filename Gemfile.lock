@@ -4,7 +4,7 @@ PATH
     quarantine (2.2.2)
       rspec (~> 3.0)
       rspec-retry (~> 0.6)
-      sorbet-runtime (~> 0.5.6338)
+      sorbet-runtime (>= 0.5.6338, < 0.7)
 
 GEM
   remote: https://rubygems.org/
